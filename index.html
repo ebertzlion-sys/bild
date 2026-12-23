@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bild</title>
+<style>
+html,body{margin:0;height:100%;background:#000}
+img{display:block;width:100%;height:100vh;height:100dvh;object-fit:contain}
+</style>
+</head>
+<body>
+<img id="bild" alt="">
+<script>
+// Zeigt die Datei "bild" aus demselben Ordner, egal mit welcher dieser Endungen.
+const namen = ['bild.jpg', 'bild.jpeg', 'bild.png', 'bild.webp', 'bild.JPG', 'bild.JPEG', 'bild.PNG'];
+const img = document.getElementById('bild');
+let i = 0;
+// Der Zusatz sorgt dafür, dass Besucher nach einem Austausch das neue Bild sehen.
+const zeigen = () => { if (i < namen.length) img.src = namen[i++] + '?v=' + Date.now(); };
+img.onerror = zeigen;
+zeigen();
+</script>
+</body>
+</html>
